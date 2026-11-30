@@ -178,7 +178,7 @@ PHP 运行时插件（**生产级**）：真实检测宿主已安装的 PHP CLI�
 ```bash
 gofmt -l . && GOWORK=off go vet ./... && GOWORK=off go test -timeout 200s ./...
 make build && make dist
-tar -tzf dist/runtime-php-0.2.2.tar.gz | head -1   # info.json
+tar -tzf dist/runtime-php-0.4.0.tar.gz | head -1   # info.json
 ```
 
 `dist` 使用确定性参数归档（`--sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner` + `gzip -9n`、逐条目 chmod 归一），
@@ -217,7 +217,7 @@ tar -tzf dist/runtime-php-0.2.2.tar.gz | head -1   # info.json
 - **行为准则**：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 - **兼容性**：`protocol: kore.plugin.v1` · `requires_kore: >=0.1.0 <0.2.0` · `lifecycle: lazy` · 深度等级 `production`。
 - **验证方式**：本地 `make check` 优先（GitHub CI 只手动触发，Gitea CI 按版本 tag 触发；发布前 `make dist` 连跑两次核对 sha 一致）。
-- **发布产物**：`make dist` → `dist/runtime-php-0.3.0.tar.gz` + `.sha256`（位级可复现，连跑两次 sha 相同）。
+- **发布产物**：`make dist` → `dist/runtime-php-0.4.0.tar.gz` + `.sha256`（位级可复现，连跑两次 sha 相同）。
 - **相关仓库**：[索引 kore-plugins](https://github.com/kore-pl/kore-plugins) · [协议文档](https://github.com/kore-pl/kore/blob/main/docs/PLUGIN-PROTOCOL.md) · [SDK 指南](https://github.com/kore-pl/kore/blob/main/docs/PLUGIN-SDK.md)
 
 
