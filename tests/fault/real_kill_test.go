@@ -56,6 +56,7 @@ func TestRealGuardPHPChildSIGKILL(t *testing.T) {
 
 	// 证据 1：子进程是真实 php（内核 /proc 事实），且 stdout 真实落到守护日志。
 	requireRealPHPChild(t, php, pid)
+	victimExe := phpExePath(pid)
 	waitLogMarker(t, app.LogPath, "rphp-victim up pid=")
 	// 第一条 tick 行证明 stdout 落盘面持续可写（不只是启动瞬间的第一行）。
 	waitLogMarker(t, app.LogPath, "rphp-victim tick 0")
@@ -92,5 +93,5 @@ func TestRealGuardPHPChildSIGKILL(t *testing.T) {
 	t.Logf("真实 SIGKILL 证据：生产 guard 拉起真实 php 子进程 pid=%d（exe=%s，版本=%s），"+
 		"外部 kill -9 送达后内核终止、生产 Wait 回收（kill(pid,0)=ESRCH），"+
 		"guard.list 观测 crashed（exit_code=-1，last_error=%q），日志保留子进程 stdout 现场（%d 字节）",
-		pid, phpExePath(pid), php.Version, crashed.LastError, len(final))
+		pid, victimExe, php.Version, crashed.LastError, len(final))
 }

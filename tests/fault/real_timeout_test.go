@@ -65,6 +65,7 @@ func TestRealSlowPHPChildStopBudget(t *testing.T) {
 
 	// 前置证据：真实 php 子进程在跑，且 stdout 落在守护日志。
 	requireRealPHPChild(t, php, pid)
+	slowExe := phpExePath(pid)
 	waitLogMarker(t, app.LogPath, "rphp-slowstop up pid=")
 
 	// 真实注入：生产 guard.stop 对忽略 SIGTERM 的慢子进程走完整预算升级。
@@ -99,6 +100,6 @@ func TestRealSlowPHPChildStopBudget(t *testing.T) {
 	t.Logf("真实超时证据：生产 guard 拉起真实 php 子进程 pid=%d（exe=%s，版本=%s）忽略 SIGTERM，"+
 		"guard.stop 等满生产停止预算 %s 后升级 SIGKILL，耗时 %s（≥%s 且 <%s），"+
 		"结果 stopped + hint=%q，进程被回收（kill(pid,0)=ESRCH）",
-		pid, phpExePath(pid), php.Version, phpop.GuardStopTimeout,
+		pid, slowExe, php.Version, phpop.GuardStopTimeout,
 		elapsed.Round(time.Millisecond), phpop.GuardStopTimeout, realTimeoutElapsedLimit, stopped.Hint)
 }
